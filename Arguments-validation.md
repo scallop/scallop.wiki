@@ -1,0 +1,55 @@
+Sometimes, you need to define some relationship between your options - like "there should be only one option defined from this set". Scallop provides a mechanism for this.
+
+Mutually exclusive
+------------------
+
+This relation means that there should be either one or zero options defined.
+
+```scala
+object Conf extends ScallopConf(List("-a","1")){
+  val apples = opt[Int]("apples")
+  val bananas = opt[Int]("bananas")
+  mutuallyExclusive(apples, bananas)
+  verify
+}
+```
+
+Codependent
+-----------
+
+This relation means that either all or none options should be defined.
+
+```scala
+object Conf extends ScallopConf(List("-a","1","-b","2")){
+  val apples = opt[Int]("apples")
+  val bananas = opt[Int]("bananas")
+  codependent(apples, bananas)
+  verify
+}
+```
+
+Custom validation
+-----------------
+
+There are cases, when relationship between options and their values in not as simple as
+codependency, and some fancy cross-option validation is required.
+
+`validate` method was created to address this concern.
+
+```scala
+object Conf extends ScallopConf(List("-a","14","-b","3")) {
+  val apples = opt[Int]("apples")
+  val bananas = opt[Int]("bananas")
+  validate (apples, bananas) { (a,b) =>
+    if (a + b > 15) Right(Unit)
+    else Left("Not enough :(")
+  }
+  verify
+}
+```
+
+`validate` methods are provided up to the arity of 7.
+
+Note that in case of validation, Left with error message is returned. This message will be wrapped in resulting exception
+and presented to the user.
+

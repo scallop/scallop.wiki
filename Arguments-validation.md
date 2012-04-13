@@ -3,7 +3,7 @@ Sometimes, you need to define some relationship between your options - like "the
 Mutually exclusive
 ------------------
 
-This relation means that there should be either one or zero options defined.
+This relationship means that there should be either one or zero options defined.
 
 ```scala
 object Conf extends ScallopConf(List("-a","1")){
@@ -17,7 +17,7 @@ object Conf extends ScallopConf(List("-a","1")){
 Codependent
 -----------
 
-This relation means that either all or none options should be defined.
+This relationship means that either none or all options should be defined.
 
 ```scala
 object Conf extends ScallopConf(List("-a","1","-b","2")){
@@ -48,8 +48,9 @@ object Conf extends ScallopConf(List("-a","14","-b","3")) {
 }
 ```
 
-`validate` methods are provided up to the arity of 7.
+`validate` methods are provided up to the arity of 7. Calling `validate` automatically
+defines a codependent relationship on all of the provided options.
 
-Note that in case of validation, Left with error message is returned. This message will be wrapped in resulting exception
+Note that in case of validation failure, Left with error message is returned. This message will be wrapped in resulting exception
 and presented to the user.
 

@@ -16,7 +16,7 @@ object Conf extends ScallopConf(arguments) {
 Help page
 ---------
 
-If user provided "--version" argument, Scallop would print versien message, banner, option usage message, and footer:
+If user provided "--help" argument, Scallop would print version message, banner, option usage message, and footer:
 
 ```scala
 val opts = Scallop(arguments)
@@ -79,4 +79,4 @@ Scallop(-d, --num-limbs, 1, -Dalpha=1, -D, betta=2, gamma=3, Pigeon)
  *  pet name => Pigeon
 ```
 
-"*" to the left of the option means that it was supplied by user and not read from the default value.
+`*` to the left of the option means that it was supplied by user and not read from the default value.

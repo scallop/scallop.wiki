@@ -11,7 +11,7 @@ object Conf extends ScallopConf(arguments) {
 }
 ```
 
-This snippet defined the simple configuration, that will parse argument lines like this:
+This snippet above defined simple configuration, that will parse argument lines like this:
 
 ```
 --apples 4 --bananas 10 bigBunny

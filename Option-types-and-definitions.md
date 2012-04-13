@@ -11,9 +11,9 @@ val apples = opt[Int]("apples", default = Some(10), validate = (0<))
 
 Here, we defined a simple option, which can be supplied on the command line with `--apples` or `-a`, takes an integer number (which should be greater than 0), and defaults to 10 if not supplied.
 
-Short option name is determined from long name in this case - using the first character. If there are several optios, that all start with same character, only the first option will have the short option name. (you can explicitly change this behavior with `short` setting)
+Short option name is determined from long name in this case - using the first character. If there are several options, that all start with same character, only the first option will have the short option name. (you can explicitly change this behavior with `short` setting)
 
-`val apples` contains [[ScallopOption[Int]|Using ScallopOption]], and the underlying value can be accessed by ether calling .apply() or .get on it:
+In the example, `val apples` contains [[ScallopOption[Int]|Using ScallopOption]], and the underlying value can be accessed by ether calling .apply() or .get on it:
 
 ```scala
 apples() should equal (10)
@@ -59,7 +59,7 @@ Accessing properties is also easy:
 
 ```scala
 properties("key") should equal (Some("value"))
-propMap[Double]('D') should equal (Map("key" -> "value"))
+propMap[String]('D') should equal (Map("key" -> "value"))
 ```
 
 `props` method also has some more funny arguments:
@@ -75,8 +75,7 @@ Trailing arguments
 Scallop supports powerful matching on the trailing arguments. The use cases can range from simple:
 
 ```scala
-// arguments - aoeu asdf
-object Conf extends ScallopConf(arguments) {
+object Conf extends ScallopConf(List("aoeu", "asdf")) {
   val first = trailArg[String]()
   val second = trailArg[String](required = false)
   verify
@@ -88,8 +87,9 @@ Conf.second.get should equal (Some("asdf"))
 ... to quite tricky cases:
 
 ```scala
-object Conf extends ScallopConf(List("-Ekey1=value1", "key2=value2", "key3=value3", 
-                            "first", "1","2","3","second","4","5","6")) {
+object Conf extends ScallopConf(
+       List("-Ekey1=value1", "key2=value2", "key3=value3", 
+            "first", "1","2","3","second","4","5","6")) {
   val props = props[String]('E')
   val firstListName = trailArg[String]()
   val firstList = trailArg[List[Int]]()

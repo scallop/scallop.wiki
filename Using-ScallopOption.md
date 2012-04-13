@@ -14,6 +14,15 @@ Toggling the flag option:
 val verbose = opt[Int]("silent").map(!_)
 ```
 
-ScallopOption has many other lazy methods defined - `collect`, `filter`, `filterNot`, `orElse`.
+ScallopOption has several other lazy methods defined - `collect`, `filter`, `filterNot`, `orElse`.
+
+Extracting values
+-----------------
+
+```scala
+val apples = opt[Int]("apples")
+apples() // Int, throws exception if no value
+apples.get // Option[Int]
+```
 
 Also, calling `isSupplied` on the ScallopOption will tell whether this option was present in the argument line, not read from the default value.

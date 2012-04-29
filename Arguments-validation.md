@@ -10,7 +10,6 @@ object Conf extends ScallopConf(List("-a","1")){
   val apples = opt[Int]("apples")
   val bananas = opt[Int]("bananas")
   mutuallyExclusive(apples, bananas)
-  verify
 }
 ```
 
@@ -24,7 +23,6 @@ object Conf extends ScallopConf(List("-a","1","-b","2")){
   val apples = opt[Int]("apples")
   val bananas = opt[Int]("bananas")
   codependent(apples, bananas)
-  verify
 }
 ```
 
@@ -44,7 +42,6 @@ object Conf extends ScallopConf(List("-a","14","-b","3")) {
     if (a + b > 15) Right(Unit)
     else Left("Not enough :(")
   }
-  verify
 }
 ```
 

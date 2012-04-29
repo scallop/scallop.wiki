@@ -9,7 +9,6 @@ If user provided "--version" argument, Scallop will print the version message an
 object Conf extends ScallopConf(arguments) {
   version("test 1.2.3 (c) 2012 Mr Placeholder")
   // ... options ...
-  verify
 }
 ```
 

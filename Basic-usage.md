@@ -7,7 +7,6 @@ object Conf extends ScallopConf(arguments) {
   val apples = opt[Int]("apples", required = true)
   val bananas = opt[Int]("bananas")
   val name = trailArg[String]()
-  verify
 }
 ```
 

@@ -18,7 +18,7 @@ In the example, `val apples` contains [[ScallopOption[Int]|Using ScallopOption]]
 ```scala
 apples() should equal (10)
 apples.get should equal (Some(10))
-``` 
+```
 
 `opt` method takes the type argument, which is used to look up a ValueConverter for the arguments. Default converters are provided for all primitive types (Int, String, Double, ...) and for lists of those types (List[Int]).
  ([[you can define your own custom converter|Custom converters]])
@@ -78,7 +78,6 @@ Scallop supports powerful matching on the trailing arguments. The use cases can 
 object Conf extends ScallopConf(List("aoeu", "asdf")) {
   val first = trailArg[String]()
   val second = trailArg[String](required = false)
-  verify
 }
 Conf.first() should equal ("aoeu")
 Conf.second.get should equal (Some("asdf"))
@@ -95,7 +94,6 @@ object Conf extends ScallopConf(
   val firstList = trailArg[List[Int]]()
   val secondListName = trailArg[String]()
   val secondList = trailArg[List[Double]]()
-  verify
 }
 Conf.props("key1") should equal (Some("value1"))
 Conf.firstListName() should equal ("first")
@@ -115,15 +113,16 @@ In this case, Scallops backtracking parser is clever enough to distinguish the b
 Verification
 ------------
 
-Scallop should know your full option setup *before* it can start to parse options. So if you try to extract values from ScallopOption before calling `verify` method, you'll get an error, as shown here:
+Scallop should know your full option setup *before* it can start to parse options.
+So if you try to extract values from ScallopOption before initialization ended
+ (or before explicitly calling `verify` method), you'll get an error, as shown here:
 
 ```scala
 object Conf extends ScallopConf(arguments) {
   val apples = opt[Int]("apples")
   println(apples.get) // <- don't do this
   val name = trailArg[String]()
-  verify
 }
 ```
 
-Instead of this, you can move all operations on options to after the `verify` call, or prefix them with `lazy` keyword. Also, even better, you can use lazy operations on [[ScallopOption| Using ScallopOption]].
+Instead of this, you can prefix all extraction operations with `lazy` keyword. Also, even better, you can use lazy operations on [[ScallopOption| Using ScallopOption]].

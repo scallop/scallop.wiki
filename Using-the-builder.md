@@ -15,17 +15,15 @@ val opts = Scallop(List("-d","--num-limbs","1"))
             |Options:
             |""".stripMargin)
   .footer("\nFor all other tricks, consult the documentation!")
-  .opt[Boolean]("donkey", descr = "use donkey mode") // simple flag option
+  .opt[Boolean]("donkey", descr = "use donkey mode")
   .opt("monkeys", default = Some(2), short = 'm')
   .opt[Int]("num-limbs", 'k', 
     "number of libms", required = true)
-  .opt[List[Double]]("params") 
+  .opt[List[Double]]("params")
   .opt[String]("debug", hidden = true)
   .props[String]('D',"some key-value pairs")
-
-  // you can add parameters a bit later
+   // you can add parameters a bit later
   .args(List("-Dalpha=1","-D","betta=2","gamma=3", "Pigeon"))
-
   .trailArg[String]("pet name")
   .verify
   
@@ -33,7 +31,6 @@ opts.get[Boolean]("donkey") should equal (Some(true))
 opts[Int]("monkeys") should equal (2)
 opts[Int]("num-limbs") should equal (1)
 opts.prop[String]('D',"alpha") should equal (Some("1"))
-opts.prop[String]('E',"gamma") should equal (None)
 opts[String]("pet name") should equal ("Pigeon")
 intercept[WrongTypeRequest] {
   opts[Double]("monkeys") // this will throw an exception at runtime

@@ -31,6 +31,6 @@ object Conf extends ScallopConf(Seq("sub1", "sub2", "sub3", "sub4", "win!")) {
     }
   }
 }
-Conf.subcommands ==== List(Conf.sub1, Conf.sub1.sub2, Conf.sub1.sub2.sub3, Conf.sub1.sub2.sub3.sub4)
-Conf.sub1.sub2.sub3.sub4.opts() ==== List("win!")    
+Conf.subcommands should equal (List(Conf.sub1, Conf.sub1.sub2, Conf.sub1.sub2.sub3, Conf.sub1.sub2.sub3.sub4))
+Conf.sub1.sub2.sub3.sub4.opts() should equal (List("win!"))
 ```

@@ -18,36 +18,52 @@ Help page
 If user provided "--help" argument, Scallop would print version message, banner, option usage message, and footer:
 
 ```scala
-val opts = Scallop(arguments)
-  .version("test 1.2.3 (c) 2012 Mr Placeholder") // --version option is provided for you
-                                       // in "verify" stage it would print this message and exit
-  .banner("""Usage: test [OPTION]... [pet-name]
-            |test is an awesome program, which does something funny      
-            |Options:
-            |""".stripMargin) // --help is provided, will also exit after printing version,
-                              // banner, options usage, and footer
-  .footer("\nFor all other tricks, consult the documentation!")
+object Conf extends ScallopConf(Seq("--help")) {
+  version("test 1.2.3 (c) 2012 Mr Placeholder")
+  banner("""Usage: test [OPTION]... [tree|palm] [OPTION]... [tree-name]
+           |test is an awesome program, which does something funny      
+           |Options:
+           |""".stripMargin)
+  footer("\nFor all other tricks, consult the documentation!")
   // ... options ...
-  .verify
+  val properties = props[String]('D', descr = "some key-value pairs")
+  val verbose = opt[Boolean]("verbose", descr = "use more verbose output")
+  val amount = opt[Int]("amount", descr = "how many objects do you need?")
+  val tree = new Subcommand("tree") {
+    val height = opt[Double]("height", descr = "how tall should the tree be?")
+    val name = trailArg[String]("tree name", descr = "tree name")
+  }
+  val palm = new Subcommand("palm") {
+    val height = opt[Double]("height", descr = "how tall should the palm be?")
+    val name = trailArg[String]("tree name", descr = "palm name")
+  }
 }
 ```
 
-This can generate the following text:
+This will generate the following text:
 
 ```
 test 1.2.3 (c) 2012 Mr Placeholder
-Usage: test [OPTION]... [pet-name]
+Usage: test [OPTION]... [tree|palm] [OPTION]... [tree-name]
 test is an awesome program, which does something funny      
 Options:
 
--Dkey=value [key=value]...
-    some key-value pairs
--d, --donkey  
-    use donkey mode
--m, --monkeys  <arg>
--k, --num-limbs  <arg>
-    number of libms
--p, --params  <arg>...
+  -a, --amount  <arg>          how many objects do you need? 
+  -Dkey=value [key=value]...   some key-value pairs 
+  -v, --verbose                use more verbose output 
+
+Subcommand: tree
+  -h, --height  <arg>   how tall should the tree be? 
+
+ trailing arguments:
+  tree name (required)   tree name 
+
+Subcommand: palm
+  -h, --height  <arg>   how tall should the palm be? 
+
+ trailing arguments:
+  tree name (required)   palm name 
+
 
 For all other tricks, consult the documentation!
 ```

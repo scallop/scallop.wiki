@@ -11,6 +11,7 @@ Scallop supports:
 * Non-string types of options and properties values (with extendable converters)
 * Mutually exclusive and codependent option relationships
 * Powerful matching on trailing args
+* Subcommands
 
 Contents
 ========
@@ -20,6 +21,7 @@ Contents
 * [[Help information printing]]
 * [[Using ScallopOption]]
 * [[Arguments validation]]
+* [[Subcommands]]
 * [[Custom converters]]
 * [[Using the builder]]
 * [[Notes]]

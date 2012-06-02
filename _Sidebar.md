@@ -4,6 +4,7 @@
 * [[Help information printing]]
 * [[Using ScallopOption]]
 * [[Arguments validation]]
+* [[Subcommands]]
 * [[Custom converters]]
 * [[Using the builder]]
 * [[Notes]]

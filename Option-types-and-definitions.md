@@ -40,6 +40,22 @@ Special case of plain options are the flag options. They take no arguments, and 
 val verbose = opt[Boolean]("verbose")
 ```
 
+### Option name guessing ###
+
+As you can see, sometimes you need to type option name twice (in field name and in option name):
+
+```scala
+val apples = opt[Int]("apples")
+```
+
+To eliminate this redundancy, you can use "guessOptionNames" flag:
+
+```scala
+guessOptionName = true
+val apples = opt[Int]()
+val name = opt[String]()
+```
+
 Property arguments
 ------------------
 

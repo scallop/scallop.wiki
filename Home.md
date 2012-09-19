@@ -21,6 +21,7 @@ Contents
 * [[Help information printing]]
 * [[Using ScallopOption]]
 * [[Arguments validation]]
+* [[Exception handling]]
 * [[Subcommands]]
 * [[Custom converters]]
 * [[Using the builder]]

@@ -30,7 +30,7 @@ apples.get should equal (Some(10))
 * `default` - Contains an option with the default value for the option.
 * `validate` - A validation function of the type [A=>Boolean], where A is your option type.
 * `required` - Is this option required? For plain option, this setting defaults to false.
-* `arg` - The name of argument to this option, as it will be printed in the help message.
+* `argName` - The name of argument to this option, as it will be printed in the help message.
 * `hidden` - Sometimes you want to exclude the option from the help message printout (for debugging, maybe).
 * `noshort` - If you want to explicitly forbid any short name for this option.
 

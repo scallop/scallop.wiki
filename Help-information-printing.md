@@ -70,6 +70,20 @@ For all other tricks, consult the documentation!
 
 Any of the elements - version, banner, footer - can be omitted. Just don't specify them :)
 
+Also, user can request help for a single subcommand: for example, `test push --help` argument list will 
+print help only for `push` subcommand:
+
+```scala
+object Conf extends ScallopConf(arguments) {
+  val push = new Subcommand("push") {
+    banner("Update remote refs")
+    val all = opt[Boolean]()
+    val repo = opt[String]()
+    footer("part of git suite")
+  }
+}
+```
+
 Summary
 -------
 

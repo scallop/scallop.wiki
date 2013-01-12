@@ -48,10 +48,10 @@ As you can see, sometimes you need to type option name twice (in field name and 
 val apples = opt[Int]("apples")
 ```
 
-To eliminate this redundancy, you can use "guessOptionNames" flag:
+To eliminate this redundancy, for plain options you can omit the option name, and Scallop
+will use the field name (converting camelCase to hyphen-case):
 
 ```scala
-guessOptionName = true
 val apples = opt[Int]()
 val name = opt[String]()
 ```

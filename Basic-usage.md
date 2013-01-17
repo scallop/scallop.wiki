@@ -3,10 +3,17 @@ This article describes the most basic usage of Scallop - it is intended to help 
 ```scala
 import org.rogach.scallop._
 
-object Conf extends ScallopConf(arguments) {
+class Conf(arguments: Seq[String]) extends ScallopConf(arguments) {
   val apples = opt[Int]("apples", required = true)
   val bananas = opt[Int]("bananas")
   val name = trailArg[String]()
+}
+
+object Main {
+  def main(args: Array[String]) {
+    val conf = new Conf(args)
+    println("apples are: " + conf.apples())
+  }
 }
 ```
 

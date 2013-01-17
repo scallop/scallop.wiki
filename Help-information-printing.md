@@ -109,3 +109,8 @@ Scallop(-d, --num-limbs, 1, -Dalpha=1, -D, betta=2, gamma=3, Pigeon)
 ```
 
 `*` to the left of the option means that it was supplied by user and not read from the default value.
+
+Printing help from code
+--------------------
+
+It is as easy as ```conf.printHelp()```

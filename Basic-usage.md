@@ -27,9 +27,9 @@ This snippet above defined simple configuration, that will parse argument lines 
 Accessing options is simple:
 
 ```scala
-Conf.apples() should equal (4)
-Conf.bananas.get should equal (Some(10))
-Conf.name() should equal ("bigBunny")
+conf.apples() should equal (4)
+conf.bananas.get should equal (Some(10))
+conf.name() should equal ("bigBunny")
 ```
 
 That's it - completely type safe!

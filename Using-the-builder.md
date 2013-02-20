@@ -1,7 +1,7 @@
 ScallopConf uses the Scallop builder option under the hood.
 
 The builder is a bit more crumbesome to use, requires more boilerplate, but is completely immutable and more flexible - 
-for example, you can first define your options and add defferent sets of arguments afterwards (can be also handy if you want to delegate some option definitions to sub-modules).
+for example, you can first define your options and add different sets of arguments afterwards (can be also handy if you want to delegate some option definitions to sub-modules).
 
 The example usage of the builder:
 

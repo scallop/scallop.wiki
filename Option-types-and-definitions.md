@@ -131,7 +131,7 @@ In this case, Scallops backtracking parser is clever enough to distinguish the b
 'Toggle' options
 ----------------
 
-Basically, it is a glorified flag option - it can be explicitly set to 'on' of 'off', or left with it's default value.
+Basically, it is a glorified flag option - it can be explicitly set to 'on' or 'off', or left with it's default value.
 
 ```scala
 object Conf extends ScallopConf(List("--noverbose")) {

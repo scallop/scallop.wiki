@@ -6,7 +6,7 @@ Plain options
 Example definition:
 
 ```scala
-val apples = opt[Int]("apples", default = Some(10), validate = (0<))
+val apples = opt[Int](default = Some(10), validate = (0<))
 ```
 
 Here, we defined a simple option, which can be supplied on the command line with `--apples` or `-a`, takes an integer number (which should be greater than 0), and defaults to 10 if not supplied.
@@ -37,24 +37,9 @@ apples.get should equal (Some(10))
 Special case of plain options are the flag options. They take no arguments, and evaluate to true if option was present on the command line or to false if it was not:
 
 ```scala
-val verbose = opt[Boolean]("verbose")
+val verbose = opt[Boolean]()
 ```
 
-### Option name guessing ###
-
-As you can see, sometimes you need to type option name twice (in field name and in option name):
-
-```scala
-val apples = opt[Int]("apples")
-```
-
-To eliminate this redundancy, for plain options you can omit the option name, and Scallop
-will use the field name (converting camelCase to hyphen-case):
-
-```scala
-val apples = opt[Int]()
-val name = opt[String]()
-```
 
 Property arguments
 ------------------
@@ -69,13 +54,15 @@ And property values can also be typed:
 
 ```scala
 val properties = props[Double]('D')
+// or
+val properties = props[Double]() // 'D' is the default name
 ```
 
 Accessing properties is also easy:
 
 ```scala
 properties("key") should equal (Some("value"))
-propMap[String]('D') should equal (Map("key" -> "value"))
+properties should equal (Map("key" -> "value"))
 ```
 
 `props` method also has some more funny arguments:
@@ -84,6 +71,13 @@ propMap[String]('D') should equal (Map("key" -> "value"))
 * `keyName` - Name of the "key" part of the argument, as it will appear in the help printout (defaults to "key" - "-Dkey=value").
 * `valueName` - Name of the "value" part of the argument.
 * `hidden` - if set to true, hides the option from help printout.
+
+If you need, you can have long-named property options, as follows:
+
+```scala
+val properties = propsLong("Props") // you can omit "Props" - it's the default
+// --Props a=1 b=2
+```
 
 Trailing arguments
 ------------------
@@ -151,6 +145,19 @@ Conf.verbose.isSupplied should equal (true)
 * `descrYes` - description for "positive" version of this option.
 * `descrNo` - description for "negative" version of this option.
 * `hidden` - if set to true, hides the option from help printout.
+
+Option name guessing
+--------------------
+
+For plain options, trailing arguments and toggle options you can omit the option name, and Scallop
+will use the field name (converting camelCase to hyphen-case):
+
+```scala
+val apples = opt[Int]()
+val name = opt[String]()
+```
+
+For properties, you can also omit field names - for short-named properties the default name is 'D', for long-named  - "Props".
 
 Verification
 ------------

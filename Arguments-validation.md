@@ -7,8 +7,8 @@ This relationship means that there should be either one or zero options defined.
 
 ```scala
 object Conf extends ScallopConf(List("-a","1")){
-  val apples = opt[Int]("apples")
-  val bananas = opt[Int]("bananas")
+  val apples = opt[Int]()
+  val bananas = opt[Int]()
   mutuallyExclusive(apples, bananas)
 }
 ```
@@ -20,8 +20,8 @@ This relationship means that either none or all options should be defined.
 
 ```scala
 object Conf extends ScallopConf(List("-a","1","-b","2")){
-  val apples = opt[Int]("apples")
-  val bananas = opt[Int]("bananas")
+  val apples = opt[Int]()
+  val bananas = opt[Int]()
   codependent(apples, bananas)
 }
 ```
@@ -36,8 +36,8 @@ codependency, and some fancy cross-option validation is required.
 
 ```scala
 object Conf extends ScallopConf(List("-a","14","-b","3")) {
-  val apples = opt[Int]("apples")
-  val bananas = opt[Int]("bananas")
+  val apples = opt[Int]()
+  val bananas = opt[Int]()
   validate (apples, bananas) { (a,b) =>
     if (a + b > 15) Right(Unit)
     else Left("Not enough :(")

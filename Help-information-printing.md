@@ -26,15 +26,15 @@ object Conf extends ScallopConf(Seq("--help")) {
            |""".stripMargin)
   footer("\nFor all other tricks, consult the documentation!")
   // ... options ...
-  val properties = props[String]('D', descr = "some key-value pairs")
-  val verbose = opt[Boolean]("verbose", descr = "use more verbose output")
+  val properties = props[String](descr = "some key-value pairs")
+  val verbose = opt[Boolean](descr = "use more verbose output")
   val amount = opt[Int]("amount", descr = "how many objects do you need?")
   val tree = new Subcommand("tree") {
-    val height = opt[Double]("height", descr = "how tall should the tree be?")
+    val height = opt[Double](descr = "how tall should the tree be?")
     val name = trailArg[String]("tree name", descr = "tree name")
   }
   val palm = new Subcommand("palm") {
-    val height = opt[Double]("height", descr = "how tall should the palm be?")
+    val height = opt[Double](descr = "how tall should the palm be?")
     val name = trailArg[String]("tree name", descr = "palm name")
   }
 }
@@ -51,15 +51,19 @@ Options:
   -a, --amount  <arg>          how many objects do you need? 
   -Dkey=value [key=value]...   some key-value pairs 
   -v, --verbose                use more verbose output 
+      --help                   Show help message
+      --version                Show version of this program
 
 Subcommand: tree
   -h, --height  <arg>   how tall should the tree be? 
+      --help            Show help message
 
  trailing arguments:
   tree name (required)   tree name 
 
 Subcommand: palm
   -h, --height  <arg>   how tall should the palm be? 
+      --help            Show help message
 
  trailing arguments:
   tree name (required)   palm name 
@@ -82,6 +86,36 @@ object Conf extends ScallopConf(arguments) {
     footer("part of git suite")
   }
 }
+```
+
+Main options
+------------
+
+By default, option list is sorted in alphabetical order. 
+Sometimes, when you have lots of options in your app, 
+you would want to bring some options to the top. 
+You can do it with `mainOptions`:
+
+```scala
+object Conf extends ScallopConf(Seq("--help")) {
+  mainOptions = Seq(bananas, apples)
+  val apples     = opt[Int](descr = "amount of apples")
+  val bananas    = opt[Int](descr = "amount of bananas")
+  val coconuts   = opt[Int](descr = "amount of coconuts")
+  val dewberries = opt[Int](descr = "amount of dewberries")
+}
+```
+
+Running it will give:
+
+```
+  -b, --bananas  <arg>      amount of bananas
+  -a, --apples  <arg>       amount of apples
+
+  -c, --coconuts  <arg>     amount of coconuts
+  -d, --dewberries  <arg>   amount of dewberries
+      --help                Show help message
+      --version             Show version of this program
 ```
 
 Summary

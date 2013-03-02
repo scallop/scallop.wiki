@@ -4,8 +4,8 @@ This article describes the most basic usage of Scallop - it is intended to help 
 import org.rogach.scallop._
 
 class Conf(arguments: Seq[String]) extends ScallopConf(arguments) {
-  val apples = opt[Int]("apples", required = true)
-  val bananas = opt[Int]("bananas")
+  val apples = opt[Int](required = true)
+  val bananas = opt[Int]()
   val name = trailArg[String]()
 }
 

@@ -97,7 +97,7 @@ Conf.second.get should equal (Some("asdf"))
 
 ```scala
 object Conf extends ScallopConf(
-       List("-Ekey1=value1", "key2=value2", "key3=value3", 
+       List("-Ekey1=value1", "key2=value2", "key3=value3",
             "first", "1","2","3","second","4","5","6")) {
   val props = props[String]('E')
   val firstListName = trailArg[String]()
@@ -145,6 +145,18 @@ Conf.verbose.isSupplied should equal (true)
 * `descrYes` - description for "positive" version of this option.
 * `descrNo` - description for "negative" version of this option.
 * `hidden` - if set to true, hides the option from help printout.
+
+'Tally' options
+---------------
+The option that simply counts the number of times it was invoked.
+For example, useful if you want to conveniently set verbosity levels:
+
+```scala
+object Conf extends ScallopConf(List("-vvv")) {
+  val verbose = tally()
+}
+Conf.verbose() === 3
+```
 
 Option name guessing
 --------------------

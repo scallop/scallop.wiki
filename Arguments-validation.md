@@ -32,7 +32,7 @@ Custom validation
 There are cases, when relationship between options and their values in not as simple as
 codependency, and some fancy cross-option validation is required.
 
-`validate` method was created to address this concern.
+`validate` and `validateOpt` methods were created to address this concern.
 
 ```scala
 object Conf extends ScallopConf(List("-a","14","-b","3")) {
@@ -42,12 +42,17 @@ object Conf extends ScallopConf(List("-a","14","-b","3")) {
     if (a + b > 15) Right(Unit)
     else Left("Not enough :(")
   }
+  validateOpt (apples, bananas) {
+    case (Some(a), None) => Left("I want to eat bananas with my apples!")
+    case _ => Right(Unit)
+  }
 }
 ```
 
-`validate` methods are provided up to the arity of 7. Calling `validate` automatically
+`validate` and `validateOpt` methods are provided up to the arity of 7.
+Calling `validate` automatically
 defines a codependent relationship on all of the provided options.
 
-Note that in case of validation failure, Left with error message is returned. This message will be wrapped in resulting exception
+Note that in case of validation failure, Left with error message is returned.
+This message will be wrapped in resulting exception
 and presented to the user.
-

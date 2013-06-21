@@ -1,5 +1,47 @@
 Sometimes, you need to define some relationship between your options - like "there should be only one option defined from this set". Scallop provides a mechanism for this.
 
+Depending on any option in a list
+---------------------------------
+
+This relationship means that if option `A` is supplied, at least one of the options (`B`, `C`, ...) must be supplied.
+
+```scala
+object Conf extends ScallopConf(List("-a","1")){
+  val apples = opt[Int]()
+  val bananas = opt[Int]()
+  val coconuts = opt[Int]()
+  dependsOnAny(apples, List(bananas, coconuts))
+}
+```
+
+Depending on all options in a list
+----------------------------------
+
+This relationship means that if option `A` is supplied, all of the options (`B`, `C`, ...) must be supplied.
+
+```scala
+object Conf extends ScallopConf(List("-a","1")){
+  val apples = opt[Int]()
+  val bananas = opt[Int]()
+  val coconuts = opt[Int]()
+  dependsOnAll(apples, List(bananas, coconuts))
+}
+```
+
+Conflicting options
+-------------------
+
+This relationship means that if option `A` is supplied, none of the options (`B`, `C`, ...) must be supplied.
+
+```scala
+object Conf extends ScallopConf(List("-a","1")){
+  val apples = opt[Int]()
+  val bananas = opt[Int]()
+  val coconuts = opt[Int]()
+  conflicts(apples, List(bananas, coconuts))
+}
+```
+
 Mutually exclusive
 ------------------
 

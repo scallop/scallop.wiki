@@ -12,15 +12,16 @@ val personConverter = new ValueConverter[Person] {
   // parse returns Left, if there was an error while parsing
   // if no option was found, it returns Right(None)
   // and if option was found, it returns Right(...)
-  def parse(s:List[(String, List[String])]):Either[Unit,Option[Person]] = 
+  override def parse(s:List[(String, List[String])]):Either[Unit,Option[Person]] = 
     s match {
       case (_, nameRgx(name) :: phoneRgx(phone) :: Nil) :: Nil => 
         Right(Some(Person(name,phone))) // successfully found our person
       case Nil => Right(None) // no person found
       case _ => Left(Unit) // error when parsing
     }
-  val manifest = implicitly[Manifest[Person]] // some magic to make typing work
-  val argType = org.rogach.scallop.ArgType.LIST
+
+  override val tag = scala.reflect.runtime.universe.typeTag[Person] // some magic to make typing work
+  override val argType = org.rogach.scallop.ArgType.LIST
 }
 val opts = Scallop(List("--person", "Pete", "123-45"))
   .opt[Person]("person")(personConverter)

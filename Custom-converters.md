@@ -9,12 +9,12 @@ val personConverter = new ValueConverter[Person] {
   val phoneRgx = """([0-9\-]*)""".r
   // parse is a method, that takes a list of arguments to all option invokations:
   // for example, "-a 1 2 -a 3 4 5" would produce List(List(1,2),List(3,4,5)).
-  // parse returns Left, if there was an error while parsing
+  // parse returns Left with error message, if there was an error while parsing
   // if no option was found, it returns Right(None)
   // and if option was found, it returns Right(...)
-  def parse(s:List[(String, List[String])]):Either[Unit,Option[Person]] = 
+  def parse(s:List[(String, List[String])]):Either[Unit,Option[Person]] =
     s match {
-      case (_, nameRgx(name) :: phoneRgx(phone) :: Nil) :: Nil => 
+      case (_, nameRgx(name) :: phoneRgx(phone) :: Nil) :: Nil =>
         Right(Some(Person(name,phone))) // successfully found our person
       case Nil => Right(None) // no person found
       case _ => Left(Unit) // error when parsing

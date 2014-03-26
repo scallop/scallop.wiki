@@ -55,6 +55,19 @@ object Conf extends ScallopConf(List("-a","1")){
 }
 ```
 
+Exactly one
+-----------
+
+This relationship means that exactly one option must be defined.
+
+```scala
+object Conf extends ScallopConf(List("-a", "1")){
+  val apples = opt[Int]()
+  val bananas = opt[Int]()
+  requireOne(apples, bananas)
+}
+```
+
 Codependent
 -----------
 

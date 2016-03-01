@@ -1,6 +1,6 @@
 Scallop is a simple (yet powerful) command-line arguments parsing library for Scala.
 
-The library is cross-built for all scala 2.9.x and 2.10 versions.
+The library is cross-built for scala 2.10 and 2.11.
 
 Scallop supports:
 

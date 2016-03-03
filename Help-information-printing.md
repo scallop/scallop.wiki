@@ -21,22 +21,28 @@ If user provided "--help" argument, Scallop would print version message, banner,
 object Conf extends ScallopConf(Seq("--help")) {
   version("test 1.2.3 (c) 2012 Mr Placeholder")
   banner("""Usage: test [OPTION]... [tree|palm] [OPTION]... [tree-name]
-           |test is an awesome program, which does something funny      
+           |test is an awesome program, which does something funny
            |Options:
            |""".stripMargin)
   footer("\nFor all other tricks, consult the documentation!")
-  // ... options ...
+
   val properties = props[String](descr = "some key-value pairs")
   val verbose = opt[Boolean](descr = "use more verbose output")
   val amount = opt[Int]("amount", descr = "how many objects do you need?")
+
   val tree = new Subcommand("tree") {
     val height = opt[Double](descr = "how tall should the tree be?")
     val name = trailArg[String]("tree name", descr = "tree name")
   }
+  addSubcommand(tree)
+
   val palm = new Subcommand("palm") {
     val height = opt[Double](descr = "how tall should the palm be?")
     val name = trailArg[String]("tree name", descr = "palm name")
   }
+  addSubcommand(palm)
+
+  verify()
 }
 ```
 
@@ -45,28 +51,28 @@ This will generate the following text:
 ```
 test 1.2.3 (c) 2012 Mr Placeholder
 Usage: test [OPTION]... [tree|palm] [OPTION]... [tree-name]
-test is an awesome program, which does something funny      
+test is an awesome program, which does something funny
 Options:
 
-  -a, --amount  <arg>          how many objects do you need? 
-  -Dkey=value [key=value]...   some key-value pairs 
-  -v, --verbose                use more verbose output 
+  -a, --amount  <arg>          how many objects do you need?
+  -Dkey=value [key=value]...   some key-value pairs
+  -v, --verbose                use more verbose output
       --help                   Show help message
       --version                Show version of this program
 
 Subcommand: tree
-  -h, --height  <arg>   how tall should the tree be? 
+  -h, --height  <arg>   how tall should the tree be?
       --help            Show help message
 
  trailing arguments:
-  tree name (required)   tree name 
+  tree name (required)   tree name
 
 Subcommand: palm
-  -h, --height  <arg>   how tall should the palm be? 
+  -h, --height  <arg>   how tall should the palm be?
       --help            Show help message
 
  trailing arguments:
-  tree name (required)   palm name 
+  tree name (required)   palm name
 
 
 For all other tricks, consult the documentation!
@@ -74,26 +80,30 @@ For all other tricks, consult the documentation!
 
 Any of the elements - version, banner, footer - can be omitted. Just don't specify them :)
 
-Also, user can request help for a single subcommand: for example, `test push --help` argument list will 
+Also, user can request help for a single subcommand:
+for example, `test push --help` argument list will
 print help only for `push` subcommand:
 
 ```scala
-object Conf extends ScallopConf(arguments) {
+object Conf extends ScallopConf(Seq("push", "--help")) {
   val push = new Subcommand("push") {
     banner("Update remote refs")
     val all = opt[Boolean]()
     val repo = opt[String]()
     footer("part of git suite")
   }
+  addSubcommand()
+
+  verify()
 }
 ```
 
 Main options
 ------------
 
-By default, option list is sorted in alphabetical order. 
-Sometimes, when you have lots of options in your app, 
-you would want to bring some options to the top. 
+By default, option list is sorted in alphabetical order.
+Sometimes, when you have lots of options in your app,
+you would want to bring some options to the top.
 You can do it with `mainOptions`:
 
 ```scala
@@ -103,6 +113,7 @@ object Conf extends ScallopConf(Seq("--help")) {
   val bananas    = opt[Int](descr = "amount of bananas")
   val coconuts   = opt[Int](descr = "amount of coconuts")
   val dewberries = opt[Int](descr = "amount of dewberries")
+  verify()
 }
 ```
 
@@ -147,4 +158,4 @@ Scallop(-d, --num-limbs, 1, -Dalpha=1, -D, betta=2, gamma=3, Pigeon)
 Printing help from code
 --------------------
 
-It is as easy as ```conf.printHelp()```
+It is as easy as ```conf.printHelp()```.

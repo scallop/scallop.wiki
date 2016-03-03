@@ -8,7 +8,11 @@ object Conf extends ScallopConf(Seq("-a", "tree", "-b")) {
   val tree = new Subcommand("tree") {
     val bananas = opt[Boolean]("bananas")
   }
+  addSubcommand(tree)
+
+  verify()
 }
+
 Conf.apples() should equal (true)
 Conf.subcommand should equal (Some(Conf.tree))
 Conf.subcommands should equal (List(Conf.tree))
@@ -27,10 +31,16 @@ object Conf extends ScallopConf(Seq("sub1", "sub2", "sub3", "sub4", "win!")) {
         val sub4 = new Subcommand("sub4") {
           val opts = trailArg[List[String]]()
         }
+        addSubcommand(sub4)
       }
+      addSubcommand(sub3)
     }
+    addSubcommand(sub2)
   }
+  addSubcommand(sub1)
+  verify()
 }
+
 Conf.subcommands should equal (List(Conf.sub1, Conf.sub1.sub2, Conf.sub1.sub2.sub3, Conf.sub1.sub2.sub3.sub4))
 Conf.sub1.sub2.sub3.sub4.opts() should equal (List("win!"))
 ```

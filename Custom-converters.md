@@ -4,6 +4,7 @@ For example, let's define a converter for the Person type (person can have a nam
 
 ```scala
 case class Person(name:String, phone:String)
+
 val personConverter = new ValueConverter[Person] {
   val nameRgx = """([A-Za-z]*)""".r
   val phoneRgx = """([0-9\-]*)""".r
@@ -12,7 +13,7 @@ val personConverter = new ValueConverter[Person] {
   // parse returns Left with error message, if there was an error while parsing
   // if no option was found, it returns Right(None)
   // and if option was found, it returns Right(...)
-  def parse(s:List[(String, List[String])]):Either[String,Option[Person]] = 
+  def parse(s:List[(String, List[String])]):Either[String,Option[Person]] =
     s match {
       case (_, nameRgx(name) :: phoneRgx(phone) :: Nil) :: Nil =>
         Right(Some(Person(name,phone))) // successfully found our person
@@ -23,10 +24,12 @@ val personConverter = new ValueConverter[Person] {
   val tag = scala.reflect.runtime.universe.typeTag[Person] // some magic to make typing work
   val argType = org.rogach.scallop.ArgType.LIST
 }
-val opts = Scallop(List("--person", "Pete", "123-45"))
-  .opt[Person]("person")(personConverter)
-  .verify
-opts[Person]("person") should equal (Person("Pete", "123-45"))
+
+val conf = new ScallopConf(List("--person", "Pete", "123-45")) {
+  val person = opt[Person](personConverter)
+  verify()
+}
+conf.person() shouldBe Person("Pete", "123-45")
 ```
 
 Helper methods

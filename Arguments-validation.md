@@ -11,6 +11,7 @@ object Conf extends ScallopConf(List("-a","1")){
   val bananas = opt[Int]()
   val coconuts = opt[Int]()
   dependsOnAny(apples, List(bananas, coconuts))
+  verify()
 }
 ```
 
@@ -25,6 +26,7 @@ object Conf extends ScallopConf(List("-a","1")){
   val bananas = opt[Int]()
   val coconuts = opt[Int]()
   dependsOnAll(apples, List(bananas, coconuts))
+  verify()
 }
 ```
 
@@ -39,6 +41,7 @@ object Conf extends ScallopConf(List("-a","1")){
   val bananas = opt[Int]()
   val coconuts = opt[Int]()
   conflicts(apples, List(bananas, coconuts))
+  verify()
 }
 ```
 
@@ -52,6 +55,7 @@ object Conf extends ScallopConf(List("-a","1")){
   val apples = opt[Int]()
   val bananas = opt[Int]()
   mutuallyExclusive(apples, bananas)
+  verify()
 }
 ```
 
@@ -65,6 +69,7 @@ object Conf extends ScallopConf(List("-a", "1")){
   val apples = opt[Int]()
   val bananas = opt[Int]()
   requireOne(apples, bananas)
+  verify()
 }
 ```
 
@@ -78,6 +83,7 @@ object Conf extends ScallopConf(List("-a","1","-b","2")){
   val apples = opt[Int]()
   val bananas = opt[Int]()
   codependent(apples, bananas)
+  verify()
 }
 ```
 
@@ -101,6 +107,7 @@ object Conf extends ScallopConf(List("-a","14","-b","3")) {
     case (Some(a), None) => Left("I want to eat bananas with my apples!")
     case _ => Right(Unit)
   }
+  verify()
 }
 ```
 

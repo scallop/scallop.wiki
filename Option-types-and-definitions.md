@@ -13,11 +13,11 @@ Here, we defined a simple option, which can be supplied on the command line with
 
 Short option name is determined from long name in this case - using the first character. If there are several options, that all start with same character, only the first option will have the short option name. (you can explicitly change this behavior with `short` setting)
 
-In the example, `val apples` contains [[ScallopOption[Int]|Using ScallopOption]], and the underlying value can be accessed by ether calling .apply() or .get on it:
+In the example, `val apples` contains [[ScallopOption[Int]|Using ScallopOption]], and the underlying value can be accessed by ether calling .apply() or .toOption on it:
 
 ```scala
 apples() should equal (10)
-apples.get should equal (Some(10))
+apples.toOption should equal (Some(10))
 ```
 
 `opt` method takes the type argument, which is used to look up a ValueConverter for the arguments. Default converters are provided for all primitive types (Int, String, Double, ...) and for lists of those types (List[Int]).
@@ -90,7 +90,7 @@ object Conf extends ScallopConf(List("aoeu", "asdf")) {
   val second = trailArg[String](required = false)
 }
 Conf.first() should equal ("aoeu")
-Conf.second.get should equal (Some("asdf"))
+Conf.second.toOption should equal (Some("asdf"))
 ```
 
 ... to quite tricky cases:
@@ -168,7 +168,7 @@ Basically, it is a glorified flag option - it can be explicitly set to 'on' or '
 object Conf extends ScallopConf(List("--noverbose")) {
   val verbose = toggle("verbose")
 }
-Conf.verbose.get should equal (Some(true))
+Conf.verbose.toOption should equal (Some(true))
 Conf.verbose.isSupplied should equal (true)
 ```
 
@@ -222,7 +222,7 @@ So if you try to extract values from ScallopOption before initialization ended
 ```scala
 object Conf extends ScallopConf(arguments) {
   val apples = opt[Int]("apples")
-  println(apples.get) // <- don't do this
+  println(apples()) // <- don't do this
   val name = trailArg[String]()
 }
 ```

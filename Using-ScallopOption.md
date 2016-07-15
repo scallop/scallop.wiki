@@ -23,7 +23,7 @@ Using for-comprehensions:
 val apples = opt[Int]("apples")
 val bananas = opt[Int]("bananas")
 val weight = for {
-  a <- apples 
+  a <- apples
   if a > 2
   b <- bananas
 } yield a * 2 + b * 3
@@ -36,7 +36,7 @@ Extracting values
 ```scala
 val apples = opt[Int]("apples")
 apples() // Int, throws exception if no value
-apples.get // Option[Int]
+apples.toOption // Option[Int]
 ```
 
 Also, calling `isSupplied` on the ScallopOption will tell whether this option was present in the argument line, not read from the default value.

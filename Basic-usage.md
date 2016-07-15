@@ -29,7 +29,7 @@ Accessing options is simple:
 
 ```scala
 conf.apples() should equal (4)
-conf.bananas.get should equal (Some(10))
+conf.bananas.toOption should equal (Some(10))
 conf.name() should equal ("bigBunny")
 ```
 

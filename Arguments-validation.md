@@ -93,7 +93,7 @@ Custom validation
 There are cases, when relationship between options and their values in not as simple as
 codependency, and some fancy cross-option validation is required.
 
-`validate` and `validateOpt` methods were created to address this concern.
+`validate` and `validateOpt` methods were created to address this concern. `validate` requires that an option be set, so it should only be used for required options or options with a default.
 
 ```scala
 object Conf extends ScallopConf(List("-a","14","-b","3")) {

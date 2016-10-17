@@ -21,6 +21,14 @@ Conf.tree.bananas() should equal (true)
 
 All the usual operations with options - relationships, `.isSupplied`, etc. - also work transparently.
 
+If needed, you can supply aliases to subcommands:
+
+```scala
+val tree = new Subcommand("tree", "alias1", "alias2") {
+}
+addSubcommand(tree)
+```
+
 Note that you can nest subcommands to infinite depth:
 
 ```scala

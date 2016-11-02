@@ -118,3 +118,22 @@ defines a codependent relationship on all of the provided options.
 Note that in case of validation failure, Left with error message is returned.
 This message will be wrapped in resulting exception
 and presented to the user.
+
+File validation helpers
+-----------------------
+You can create `java.io.File` options, and string arguments will be automatically
+converted to `File` instances.
+
+There are four helpers available to simplify common file argument scenarios:
+* validateFileExists
+* validateFileDoesNotExist
+* validateFileIsDirectory
+* validateFileIsFile
+
+Example usage:
+```scala
+object Conf extends ScallopConf(List("--output", "answer.txt")) {
+  val output = opt[File]()
+  validateFileDoesNotExist(output)
+}
+```

@@ -168,7 +168,7 @@ Basically, it is a glorified flag option - it can be explicitly set to 'on' or '
 object Conf extends ScallopConf(List("--noverbose")) {
   val verbose = toggle("verbose")
 }
-Conf.verbose.toOption should equal (Some(true))
+Conf.verbose.toOption should equal (Some(false))
 Conf.verbose.isSupplied should equal (true)
 ```
 

@@ -25,6 +25,7 @@ Contents
 * [[Exception handling]]
 * [[Subcommands]]
 * [[Custom converters]]
+* [[Migration notes]]
 * [[Notes]]
 
 Misc

@@ -212,6 +212,8 @@ Note that option name guessing uses reflection on config object to get value nam
 thus obfuscation or excessive optimizations by compiler may break it.
 In such cases you will simply need to provide all option names explicitly.
 
+Also option name guessing is not available on Scala Native.
+
 Verification
 ------------
 

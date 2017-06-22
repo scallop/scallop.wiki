@@ -1,4 +1,6 @@
-**Migration from 2.x versions:** `Scallop` type-unsafe immutable builder was removed. Instead, use `ScallopConf`. If your use case requires old type-unsafe builder, please raise an issue in the tracker.
+**Migration from 2.x versions:** 
+* `Scallop` type-unsafe immutable builder was removed. Instead, use `ScallopConf`. If your use case requires old type-unsafe builder, please raise an issue in the tracker.
+* Error messages now go to standard error by default.
 
 **Migration from 1.x versions:** `opt[File]` does not check that file exists anymore. Instead, use `validateFileExists` helper inside your configuration.
 

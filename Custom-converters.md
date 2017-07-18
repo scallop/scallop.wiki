@@ -21,7 +21,6 @@ val personConverter = new ValueConverter[Person] {
       case _ => Left("provide person name") // error when parsing
     }
 
-  val tag = scala.reflect.runtime.universe.typeTag[Person] // some magic to make typing work
   val argType = org.rogach.scallop.ArgType.LIST
 }
 

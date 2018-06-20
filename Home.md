@@ -25,7 +25,7 @@ Contents
 * [[Exception handling]]
 * [[Subcommands]]
 * [[Custom converters]]
-* [[Scala.js and Scala Native]
+* [[Native and JS]]
 * [[Migration notes]]
 * [[Notes]]
 * [[Development]]

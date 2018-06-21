@@ -52,3 +52,23 @@ object Conf extends ScallopConf(Seq("sub1", "sub2", "sub3", "sub4", "win!")) {
 Conf.subcommands should equal (List(Conf.sub1, Conf.sub1.sub2, Conf.sub1.sub2.sub3, Conf.sub1.sub2.sub3.sub4))
 Conf.sub1.sub2.sub3.sub4.opts() should equal (List("win!"))
 ```
+
+## Sharing arguments with inheritance
+
+```scala
+import org.rogach.scallop._
+import org.rogach.scallop.exceptions._
+class Conf(args: Seq[String]) extends ScallopConf(args) {
+  trait B { _: ScallopConf => // <<< NB: otherwise you will get Option identifier 'o' is not unique (calls `opt` on the parent class `Conf` twice)
+    val o = opt[Boolean](name = "o") 
+  }
+  val c1 = new Subcommand("c1") with B
+  addSubcommand(c1)
+  val c2 = new Subcommand("c2") with B
+  addSubcommand(c2)
+  verify()
+}
+
+println(new Conf(Array("c1", "-o")).c1.o())
+println(new Conf(Array("c2", "-o")).c2.o())
+```

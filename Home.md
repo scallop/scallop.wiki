@@ -33,7 +33,7 @@ Contents
 Misc
 ====
 
-For more examles, you can look at Scallop's [test suite](https://github.com/scallop/scallop/tree/develop/src/test/scala)
+For more examles, you can look at Scallop's [test suite](https://github.com/scallop/scallop/tree/develop/jvm/src/test/scala)
 or consult the [API docs](http://scallop.github.io/scallop/#org.rogach.scallop.package).
 
 Also, I wrote a [blog post](http://blog.rogach.org/2012/04/better-cli-option-parsing-in-scala.html) and [another one](http://blog.rogach.org/2012/04/configuration-objects-in-scallop.html) about Scallop.

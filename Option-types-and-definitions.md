@@ -195,6 +195,17 @@ object Conf extends ScallopConf(List("-vvv")) {
 Conf.verbose() === 3
 ```
 
+Choice options
+--------------
+Option that selects from a list of alternatives.
+
+```scala
+object Conf extends ScallopConf(List("--fruit", "apple")) {
+  val fruit = choice(Seq("apple", "banana", "coconut"))
+}
+Conf.fruit() === "apple"
+```
+
 Option name guessing
 --------------------
 

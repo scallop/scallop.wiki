@@ -3,7 +3,7 @@ By default, if Scallop encounters "--help" in arguments, it prints help and exit
 But sometimes it is good to have finer control over all those cases - in this cases, you can override `ScallopConf.onError`. For example:
 
 ```scala
-val conf = new ScallopConf(args) {
+object Conf extends ScallopConf(args) {
 
   override def onError(e: Throwable): Unit = e match {
     case Help("") => // main help was called

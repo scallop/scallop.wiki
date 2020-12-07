@@ -24,11 +24,11 @@ val personConverter = new ValueConverter[Person] {
   val argType = org.rogach.scallop.ArgType.LIST
 }
 
-val conf = new ScallopConf(List("--person", "Pete", "123-45")) {
+object Conf extends ScallopConf(List("--person", "Pete", "123-45")) {
   val person = opt[Person]()(personConverter)
   verify()
 }
-conf.person() shouldBe Person("Pete", "123-45")
+Conf.person() shouldBe Person("Pete", "123-45")
 ```
 
 Helper methods

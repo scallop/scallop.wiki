@@ -5,7 +5,7 @@ For example:
 ```scala
 object Conf extends ScallopConf(Seq("-a", "tree", "-b")) {
   val apples = opt[Boolean]("apples")
-  val tree = new Subcommand("tree") {
+  object tree extends Subcommand("tree") {
     val bananas = opt[Boolean]("bananas")
   }
   addSubcommand(tree)
@@ -24,7 +24,7 @@ All the usual operations with options - relationships, `.isSupplied`, etc. - als
 If needed, you can supply aliases to subcommands:
 
 ```scala
-val tree = new Subcommand("tree", "alias1", "alias2") {
+object tree extends Subcommand("tree", "alias1", "alias2") {
 }
 addSubcommand(tree)
 ```
@@ -33,10 +33,10 @@ Note that you can nest subcommands to infinite depth:
 
 ```scala
 object Conf extends ScallopConf(Seq("sub1", "sub2", "sub3", "sub4", "win!")) {
-  val sub1 = new Subcommand("sub1") {
-    val sub2 = new Subcommand("sub2") {
-      val sub3 = new Subcommand("sub3") {
-        val sub4 = new Subcommand("sub4") {
+  object sub1 extendsSubcommand("sub1") {
+    object sub2 extends Subcommand("sub2") {
+      object sub3 extends Subcommand("sub3") {
+        object sub4 extends Subcommand("sub4") {
           val opts = trailArg[List[String]]()
         }
         addSubcommand(sub4)
@@ -60,15 +60,15 @@ import org.rogach.scallop._
 import org.rogach.scallop.exceptions._
 class Conf(args: Seq[String]) extends ScallopConf(args) {
   trait B { _: ScallopConf => // <<< NB: otherwise you will get Option identifier 'o' is not unique (calls `opt` on the parent class `Conf` twice)
-    val o = opt[Boolean](name = "o") 
+    val o = opt[Boolean](name = "o")
   }
-  val c1 = new Subcommand("c1") with B
+  object c1 extends Subcommand("c1") with B
   addSubcommand(c1)
-  val c2 = new Subcommand("c2") with B
+  object c2 extends Subcommand("c2") with B
   addSubcommand(c2)
   verify()
 }
 
-println(new Conf(Array("c1", "-o")).c1.o())
-println(new Conf(Array("c2", "-o")).c2.o())
+new Conf(Seq("c1", "-o")).c1.o() shouldBe true
+new Conf(Seq("c2", "-o")).c2.o() shouldBe true
 ```

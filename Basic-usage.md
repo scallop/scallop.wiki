@@ -28,21 +28,18 @@ This snippet above defined simple configuration, that will parse argument lines 
 Accessing options is simple:
 
 ```scala
-conf.apples() should equal (4)
-conf.bananas.toOption should equal (Some(10))
-conf.name() should equal ("bigBunny")
+conf.apples() shouldBe 4
+conf.bananas.toOption shouldBe Some(10)
+conf.name() shouldBe "bigBunny"
 ```
 
 That's it - completely type safe!
 
-Also, you can pass the resulting object into some functions as an argument:
+Also, you can pass the resulting instance into some functions as an argument:
 
 ```scala
-object Conf extends ScallopConf(arguments) {
-  // ... options ...
+def someInternalFunc(conf: Conf): Unit = {
+  conf.apples() shouldBe (4)
 }
-def someInternalFunc(conf:Conf.type) {
-  conf.count() should equal (4)
-}
-someInternalFunc(Conf)
+someInternalFunc(conf)
 ```

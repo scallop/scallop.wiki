@@ -1,12 +1,12 @@
 Sometimes, you need to define some relationship between your options - like "there should be only one option defined from this set". Scallop provides a mechanism for this.
 
-Depending on any option in a list
----------------------------------
+Option depends on any option in a list
+--------------------------------------
 
 This relationship means that if option `A` is supplied, at least one of the options (`B`, `C`, ...) must be supplied.
 
 ```scala
-object Conf extends ScallopConf(List("-a","1")){
+class Conf(args: Seq[String]) extends ScallopConf(args) {
   val apples = opt[Int]()
   val bananas = opt[Int]()
   val coconuts = opt[Int]()
@@ -21,7 +21,7 @@ Depending on all options in a list
 This relationship means that if option `A` is supplied, all of the options (`B`, `C`, ...) must be supplied.
 
 ```scala
-object Conf extends ScallopConf(List("-a","1")){
+class Conf(args: Seq[String]) extends ScallopConf(args) {
   val apples = opt[Int]()
   val bananas = opt[Int]()
   val coconuts = opt[Int]()
@@ -36,7 +36,7 @@ Conflicting options
 This relationship means that if option `A` is supplied, none of the options (`B`, `C`, ...) must be supplied.
 
 ```scala
-object Conf extends ScallopConf(List("-a","1")){
+class Conf(args: Seq[String]) extends ScallopConf(args) {
   val apples = opt[Int]()
   val bananas = opt[Int]()
   val coconuts = opt[Int]()
@@ -51,7 +51,7 @@ Mutually exclusive
 This relationship means that there should be either one or zero options defined.
 
 ```scala
-object Conf extends ScallopConf(List("-a","1")){
+class Conf(args: Seq[String]) extends ScallopConf(args) {
   val apples = opt[Int]()
   val bananas = opt[Int]()
   mutuallyExclusive(apples, bananas)
@@ -65,7 +65,7 @@ Exactly one
 This relationship means that exactly one option must be defined.
 
 ```scala
-object Conf extends ScallopConf(List("-a", "1")){
+class Conf(args: Seq[String]) extends ScallopConf(args) {
   val apples = opt[Int]()
   val bananas = opt[Int]()
   requireOne(apples, bananas)
@@ -79,7 +79,7 @@ Codependent
 This relationship means that either none or all options should be defined.
 
 ```scala
-object Conf extends ScallopConf(List("-a","1","-b","2")){
+class Conf(args: Seq[String]) extends ScallopConf(args) {
   val apples = opt[Int]()
   val bananas = opt[Int]()
   codependent(apples, bananas)
@@ -96,16 +96,16 @@ codependency, and some fancy cross-option validation is required.
 `validate` and `validateOpt` methods were created to address this concern. `validate` requires that an option be set, so it should only be used for required options or options with a default.
 
 ```scala
-object Conf extends ScallopConf(List("-a","14","-b","3")) {
+class Conf(args: Seq[String]) extends ScallopConf(args) {
   val apples = opt[Int]()
   val bananas = opt[Int]()
   validate (apples, bananas) { (a,b) =>
-    if (a + b > 15) Right(Unit)
+    if (a + b > 15) Right(())
     else Left("Not enough :(")
   }
   validateOpt (apples, bananas) {
     case (Some(a), None) => Left("I want to eat bananas with my apples!")
-    case _ => Right(Unit)
+    case _ => Right(())
   }
   verify()
 }

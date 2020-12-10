@@ -1,4 +1,4 @@
-If you get the following error in Scala.js or Scala-Native.
+If you get the following error in Scala.js or Scala-Native:
 
 ```
 org.rogach.scallop.exceptions.OptionNameGuessingFailure: Failed to guess option name for one of the options
@@ -15,14 +15,14 @@ org.rogach.scallop.exceptions.OptionNameGuessingFailure: Failed to guess option 
 
 This is because those platform does not have java-style reflection support.
 
-You need to provide the opt's name, as in:
+You need to provide the name of the option explicitly, for example:
 
 ```scala
-    val conf = new ScallopConf(List("-a","3", "some-name")) {
-      val apples = opt[Int]("apples")
-      val name = trailArg[String]("name")
-      verify()
-    }
-    assert(conf.apples() == 3)
-    assert(conf.name() == "some-name")
+val conf = new ScallopConf(List("-a","3", "some-name")) {
+  val apples = opt[Int]("apples")
+  val name = trailArg[String]("name")
+  verify()
+}
+assert(conf.apples() == 3)
+assert(conf.name() == "some-name")
 ```

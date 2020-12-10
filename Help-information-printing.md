@@ -6,10 +6,16 @@ Version summary
 If user provided "--version" argument, Scallop will print the version message and exit:
 
 ```scala
-object Conf extends ScallopConf(arguments) {
+class Conf(args: Seq[String]) extends ScallopConf(args) {
   version("test 1.2.3 (c) 2012 Mr Placeholder")
   // ... options ...
+  verify())
 }
+```
+
+```sh
+$ test --version
+test 1.2.3 (c) 2012 Mr Placeholder
 ```
 
 Help page
@@ -18,7 +24,7 @@ Help page
 If user provided "--help" argument, Scallop would print version message, banner, option usage message, and footer:
 
 ```scala
-object Conf extends ScallopConf(Seq("--help")) {
+class Conf(args: Seq[String]) extends ScallopConf(args) {
   version("test 1.2.3 (c) 2012 Mr Placeholder")
   banner("""Usage: test [OPTION]... [tree|palm] [OPTION]... [tree-name]
            |test is an awesome program, which does something funny
@@ -44,6 +50,7 @@ object Conf extends ScallopConf(Seq("--help")) {
 
   verify()
 }
+new Conf(Seq("--help"))
 ```
 
 This will generate the following text:
@@ -57,7 +64,7 @@ Options:
   -a, --amount  <arg>          how many objects do you need?
   -Dkey=value [key=value]...   some key-value pairs
   -v, --verbose                use more verbose output
-      --help                   Show help message
+  -h, --help                   Show help message
       --version                Show version of this program
 
 Subcommand: tree
@@ -74,7 +81,6 @@ Subcommand: palm
  trailing arguments:
   tree name (required)   palm name
 
-
 For all other tricks, consult the documentation!
 ```
 
@@ -85,14 +91,14 @@ for example, `test push --help` argument list will
 print help only for `push` subcommand:
 
 ```scala
-object Conf extends ScallopConf(Seq("push", "--help")) {
-  val push = new Subcommand("push") {
+class Conf(args: Seq[String]) extends ScallopConf(args) {
+  object push extends Subcommand("push") {
     banner("Update remote refs")
     val all = opt[Boolean]()
     val repo = opt[String]()
     footer("part of git suite")
   }
-  addSubcommand()
+  addSubcommand(push)
 
   verify()
 }
@@ -107,7 +113,7 @@ you would want to bring some options to the top.
 You can do it with `mainOptions`:
 
 ```scala
-object Conf extends ScallopConf(Seq("--help")) {
+class Conf(args: Seq[String]) extends ScallopConf(args) {
   mainOptions = Seq(bananas, apples)
   val apples     = opt[Int](descr = "amount of apples")
   val bananas    = opt[Int](descr = "amount of bananas")
@@ -125,8 +131,7 @@ Running it will give:
 
   -c, --coconuts  <arg>     amount of coconuts
   -d, --dewberries  <arg>   amount of dewberries
-      --help                Show help message
-      --version             Show version of this program
+  -h, --help                Show help message
 ```
 
 Summary
@@ -140,16 +145,16 @@ This concern is addressed by `summary` method on ScallopConf:
 println(Conf.summary)
 ```
 
-The example output:
+Example output:
 
 ```
-Scallop(-d, --num-limbs, 1, -Dalpha=1, -D, betta=2, gamma=3, Pigeon)
+Scallop(-d, --num-limbs, 1, -Dalpha=1, -D, beta=2, gamma=3, Pigeon)
  *  donkey => true
     monkeys => 2
  *  num-limbs => 1
-    params => $None$
-    debug => $None$
- *  props D => Map(alpha -> 1, betta -> 2, gamma -> 3)
+    params => <None>
+    debug => <None>
+ *  D => Map(alpha -> 1, beta -> 2, gamma -> 3)
  *  pet name => Pigeon
 ```
 

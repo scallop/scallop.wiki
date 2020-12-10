@@ -6,7 +6,7 @@ Plain options
 Example definition:
 
 ```scala
-val apples = opt[Int](default = Some(10), validate = (0<))
+val apples = opt[Int](default = Some(10), validate = (_ > 0))
 ```
 
 Here, we defined a simple option, which can be supplied on the command line with `--apples` or `-a`, takes an integer number (which should be greater than 0), and defaults to 10 if not supplied.
@@ -16,8 +16,8 @@ Short option name is determined from long name in this case - using the first ch
 In the example, `val apples` contains [[ScallopOption[Int]|Using ScallopOption]], and the underlying value can be accessed by ether calling .apply() or .toOption on it:
 
 ```scala
-apples() should equal (10)
-apples.toOption should equal (Some(10))
+apples() shouldBe 10
+apples.toOption shouldBe Some(10)
 ```
 
 `opt` method takes the type argument, which is used to look up a ValueConverter for the arguments. Default converters are provided for all primitive types (Int, String, Double, ...) and for lists of those types (List[Int]).
@@ -61,8 +61,8 @@ val properties = props[Double]() // 'D' is the default name
 Accessing properties is also easy:
 
 ```scala
-properties("key") should equal (Some("value"))
-properties should equal (Map("key" -> "value"))
+properties("key") shouldBe Some("value")
+properties shouldBe Map("key" -> "value")
 ```
 
 `props` method also has some more funny arguments:
@@ -88,9 +88,10 @@ Scallop supports powerful matching on the trailing arguments. The use cases can 
 object Conf extends ScallopConf(List("aoeu", "asdf")) {
   val first = trailArg[String]()
   val second = trailArg[String](required = false)
+  verify()
 }
-Conf.first() should equal ("aoeu")
-Conf.second.toOption should equal (Some("asdf"))
+Conf.first() shouldBe "aoeu"
+Conf.second.toOption shouldBe Some("asdf")
 ```
 
 ... to quite tricky cases:
@@ -99,17 +100,18 @@ Conf.second.toOption should equal (Some("asdf"))
 object Conf extends ScallopConf(
        List("-Ekey1=value1", "key2=value2", "key3=value3",
             "first", "1","2","3","second","4","5","6")) {
-  val props = props[String]('E')
+  val properties = props[String]('E')
   val firstListName = trailArg[String]()
   val firstList = trailArg[List[Int]]()
   val secondListName = trailArg[String]()
   val secondList = trailArg[List[Double]]()
+  verify()
 }
-Conf.props("key1") should equal (Some("value1"))
-Conf.firstListName() should equal ("first")
-Conf.secondListName() should equal ("second")
-Conf.firstList() should equal (List(1,2,3))
-Conf.secondList() should equal (List[Double](4,5,6))
+Conf.properties("key1") shouldBe "value1"
+Conf.firstListName() shouldBe "first"
+Conf.secondListName() shouldBe "second"
+Conf.firstList() shouldBe List(1,2,3)
+Conf.secondList() shouldBe List[Double](4,5,6)
 ```
 
 In this case, Scallops backtracking parser is clever enough to distinguish the boundaries of the arguments lists.
@@ -167,9 +169,10 @@ Basically, it is a glorified flag option - it can be explicitly set to 'on' or '
 ```scala
 object Conf extends ScallopConf(List("--noverbose")) {
   val verbose = toggle("verbose")
+  verify()
 }
-Conf.verbose.toOption should equal (Some(false))
-Conf.verbose.isSupplied should equal (true)
+Conf.verbose.toOption shouldBe Some(false)
+Conf.verbose.isSupplied shouldBe true
 ```
 
 `toggle` arguments allow you to fine-tune the behavior:
@@ -191,8 +194,9 @@ For example, useful if you want to conveniently set verbosity levels:
 ```scala
 object Conf extends ScallopConf(List("-vvv")) {
   val verbose = tally()
+  verify()
 }
-Conf.verbose() === 3
+Conf.verbose() shouldBe 3
 ```
 
 Choice options
@@ -202,8 +206,9 @@ Option that selects from a list of alternatives.
 ```scala
 object Conf extends ScallopConf(List("--fruit", "apple")) {
   val fruit = choice(Seq("apple", "banana", "coconut"))
+  verify()
 }
-Conf.fruit() === "apple"
+Conf.fruit() shouldBe "apple"
 ```
 
 Option name guessing
@@ -229,14 +234,15 @@ Verification
 ------------
 
 Scallop should know your full option setup *before* it can start to parse options.
-So if you try to extract values from ScallopOption before initialization ended
- (or before explicitly calling `verify` method), you'll get an error, as shown here:
+So if you try to extract values from ScallopOption before initialization ended (`verify` method was called),
+you'll get an error, as shown here:
 
 ```scala
 object Conf extends ScallopConf(arguments) {
   val apples = opt[Int]("apples")
   println(apples()) // <- don't do this
   val name = trailArg[String]()
+  verify()
 }
 ```
 

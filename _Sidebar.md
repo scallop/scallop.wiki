@@ -7,6 +7,7 @@
 * [[Exception handling]]
 * [[Subcommands]]
 * [[Custom converters]]
+* [[Native and JS]]
 * [[Migration notes]]
 * [[Notes]]
 * [[Development]]

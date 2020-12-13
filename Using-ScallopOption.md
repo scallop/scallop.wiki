@@ -8,7 +8,7 @@ on it.
 So if you want to multiply the value of the option by 3, you can do it like this:
 
 ```scala
-val apples = opt[Int]("apples").map(3*)
+val apples = opt[Int]("apples").map(_*3)
 ```
 
 Toggling the flag option:

@@ -25,14 +25,16 @@ apples.toOption shouldBe Some(10)
 
 `opt` method arguments are all named and have a default value, so you can omit most of them. The arguments include:
 
-* `short` - By default, the first character of option name is used for short option name. You can override it by specifying the needed character (short = 'c').
-* `descr` - Description for the option. Will be printed in help message, carefully formatted to 80 characters width.
-* `default` - Contains an option with the default value for the option.
-* `validate` - A validation function of the type [A=>Boolean], where A is your option type.
+* `name` - Name for new option, used as long option name in parsing, and for option identification.
+* `short` - By default, the first character of option name is used for short option name. You can override it by specifying the required character (`short = 'c'`).
+* `descr` - Description for the option. Will be printed in help message, carefully formatted to the output width (80 characters by default).
+* `default` - Default value to use if option is not found in input arguments. Contains a scala.Option with the default value for the CLI option.
+* `validate` - The function that validates the parsed value.
 * `required` - Is this option required? For plain option, this setting defaults to false.
-* `argName` - The name of argument to this option, as it will be printed in the help message.
-* `hidden` - Sometimes you want to exclude the option from the help message printout (for debugging, maybe).
+* `argName` - The name of argument to this option, as it will be printed in the help message. Defaults to "arg".
+* `hidden` - Hides description of this option from help (this can be useful for debugging options).
 * `noshort` - If you want to explicitly forbid any short name for this option.
+* `group` - Option group to add this option to.
 
 Special case of plain options are the flag options. They take no arguments, and evaluate to true if option was present on the command line or to false if it was not:
 
@@ -65,12 +67,13 @@ properties("key") shouldBe Some("value")
 properties shouldBe Map("key" -> "value")
 ```
 
-`props` method also has some more funny arguments:
+`props` method also has some more arguments:
 
 * `descr` - Description.
 * `keyName` - Name of the "key" part of the argument, as it will appear in the help printout (defaults to "key" - "-Dkey=value").
 * `valueName` - Name of the "value" part of the argument.
-* `hidden` - if set to true, hides the option from help printout.
+* `hidden` - If set to true, hides the option from help printout.
+* `group` - Option group to add this option to.
 
 If you need, you can have long-named property options, as follows:
 
@@ -78,6 +81,8 @@ If you need, you can have long-named property options, as follows:
 val properties = propsLong("Props") // you can omit "Props" - it's the default
 // --Props a=1 b=2
 ```
+
+The arguments for the long-named property options are the same as for short-named ones.
 
 Trailing arguments
 ------------------
@@ -199,6 +204,15 @@ object Conf extends ScallopConf(List("-vvv")) {
 Conf.verbose() shouldBe 3
 ```
 
+`tally` option accepts the following arguments:
+
+* `name` - Name for new option, used as long option name in parsing, and for option identification.
+* `short` - Overload the char that will be used as short option name. Defaults to first character of the name.
+* `descr` - Description for this option, for help description.
+* `hidden` - If set to true, then this option will be hidden from generated help output.
+* `noshort` - If set to true, then this option does not have any short name.
+* `group` - Option group to add this option to.
+
 Choice options
 --------------
 Option that selects from a list of alternatives.
@@ -210,6 +224,19 @@ object Conf extends ScallopConf(List("--fruit", "apple")) {
 }
 Conf.fruit() shouldBe "apple"
 ```
+
+Arguments are mostly similar to plain options, with the exception of `choices` argument:
+
+* `choices` - List of possible argument values.
+* `name` - Name for new option, used as long option name in parsing, and for option identification.
+* `short` - By default, the first character of option name is used for short option name. You can override it by specifying the required character (`short = 'c'`).
+* `descr` - Description for the option. Will be printed in help message, carefully formatted to the output width (80 characters by default).
+* `default` - Default value to use if option is not found in input arguments. Contains a scala.Option with the default value for the CLI option.
+* `required` - Is this option required? For plain option, this setting defaults to false.
+* `argName` - The name of argument to this option, as it will be printed in the help message. Defaults to "arg".
+* `hidden` - Hides description of this option from help (this can be useful for debugging options).
+* `noshort` - If you want to explicitly forbid any short name for this option.
+* `group` - Option group to add this option to.
 
 Option name guessing
 --------------------

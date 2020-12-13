@@ -104,21 +104,24 @@ class Conf(args: Seq[String]) extends ScallopConf(args) {
 }
 ```
 
-Main options
-------------
+Option groups
+-------------
 
-By default, option list is sorted in alphabetical order.
-Sometimes, when you have lots of options in your app,
-you would want to bring some options to the top.
-You can do it with `mainOptions`:
+By default all options are output in  alphabetical order.
+If you have lots of options in your app you may like to group commonly used
+options (by topic, by subsystem, etc). This can be done with option groups, for example:
 
 ```scala
 class Conf(args: Seq[String]) extends ScallopConf(args) {
-  mainOptions = Seq(bananas, apples)
-  val apples     = opt[Int](descr = "amount of apples")
-  val bananas    = opt[Int](descr = "amount of bananas")
-  val coconuts   = opt[Int](descr = "amount of coconuts")
-  val dewberries = opt[Int](descr = "amount of dewberries")
+  val primaryFruits = group("Primary fruits:")
+  val bananas    = opt[Int](descr = "amount of bananas", group = primaryFruits)
+  val apples     = opt[Int](descr = "amount of apples", group = primaryFruits)
+
+  val secondaryFruits = group(header = "Secondary fruits:")
+  val coconuts   = opt[Int](descr = "amount of coconuts", group = secondaryFruits)
+  val dewberries = opt[Int](descr = "amount of dewberries", group = secondaryFruits)
+
+  val zucchini = opt[Int](descr = "amount of zucchini")
   verify()
 }
 ```
@@ -126,11 +129,15 @@ class Conf(args: Seq[String]) extends ScallopConf(args) {
 Running it will give:
 
 ```
+ Primary fruits:
   -b, --bananas  <arg>      amount of bananas
   -a, --apples  <arg>       amount of apples
 
+ Secondary fruits:
   -c, --coconuts  <arg>     amount of coconuts
   -d, --dewberries  <arg>   amount of dewberries
+
+  -z, --zucchini  <arg>     amount of zucchini
   -h, --help                Show help message
 ```
 

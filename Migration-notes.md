@@ -1,5 +1,5 @@
 **Migration from 4.x versions:**
-`--help` will now print help even if it is at the end or in the middle of the argument list.
+* `--help` will now print help even if it is at the end or in the middle of the argument list.
 
 **Migration from 3.x versions:**
 * `ScallopHelpFormatter.getOptionLines` (and similar methods) now return `List[Either[String, CliOption]]` instead of `List[Option[CliOption]]`, so if you were overriding some of them you will need to replace `None` with `Left("")` and `Some(opt)` with `Right(opt)`.

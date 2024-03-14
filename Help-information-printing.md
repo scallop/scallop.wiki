@@ -167,6 +167,24 @@ Scallop(-d, --num-limbs, 1, -Dalpha=1, -D, beta=2, gamma=3, Pigeon)
 
 `*` to the left of the option means that it was supplied by user and not read from the default value.
 
+Append default values to description
+------------------------------------
+Default option values are not automatically appended to option descriptions,
+but you can change that behavior by setting `appendDefaultToDescription`:
+
+```scala
+object Conf extends ScallopConf(Nil) {
+  appendDefaultToDescription = true
+  val apples = opt[Int](descr = "amount of apples", default = Some(42))
+  verify()
+}
+```
+
+```
+  -a, --apples  <arg>   amount of apples (default = 42)
+  -h, --help            Show help message
+```
+
 Printing help from code
 --------------------
 

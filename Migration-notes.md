@@ -1,5 +1,5 @@
 **Migration from 5.x versions:**
-* Scallop is now built with next Scala LTS compiler (3.7). So if you are compiling your project with Scala compiler version less than 3.7 you need to upgrade.\
+* Scallop is now built with next Scala LTS compiler (3.7). So if you are compiling your project with Scala compiler version less than 3.7 you need to upgrade your Scala version.\
   According to the compiler team this should be painless (I don't really beleive them, but they left me no other choice - I physically can't cross-build the library for different Scala 3 versions, the artifact name is the same, and I can't stay on older compiler versions because of bugs in backward compatibility on newer compilers).\
   See https://www.scala-lang.org/blog/2022/08/17/long-term-compatibility-plans.html for explanation.
 

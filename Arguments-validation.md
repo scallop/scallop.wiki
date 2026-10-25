@@ -45,6 +45,22 @@ class Conf(args: Seq[String]) extends ScallopConf(args) {
 }
 ```
 
+Conditional on a specific option value
+--------------------------------------
+
+Each of `dependsOnAny`, `dependsOnAll` and `conflicts` can also be conditioned on the value an
+option resolves to: the check only applies when the option's effective value (supplied in arguments, or coming from a default) equals the given value.
+
+```scala
+class Conf(args: Seq[String]) extends ScallopConf(args) {
+  val fruit = choice(Seq("apples", "bananas", "coconuts"), required = true)
+  val peeler = opt[Boolean]()
+  dependsOnAll(fruit, "apples", List(peeler)) // --fruit apples requires --peeler
+  conflicts(fruit, "bananas", List(peeler)) // --fruit bananas forbids --peeler
+  verify()
+}
+```
+
 Mutually exclusive
 ------------------
 
